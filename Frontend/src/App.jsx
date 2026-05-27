@@ -41,24 +41,36 @@ function App() {
     <>
       <main>
         <header className="app-header">
-          <h1>AI Code Reviewer</h1>
+          <div>
+            <span className="eyebrow">AI Review Desk</span>
+            <h1>Code Review Studio</h1>
+          </div>
+          <div className="status-pill">
+            <span aria-hidden="true"></span>
+            Ready
+          </div>
         </header>
 
         <section className="workspace">
-          <div className="left">
+          <div className="left panel">
+            <div className="panel-bar">
+              <span>Editor</span>
+            </div>
             <div className="code">
               <Editor
                 value={code}
                 onValueChange={code => setCode(code)}
                 highlight={code => prism.highlight(code, prism.languages.javascript, "javascript")}
-                padding={10}
+                padding={20}
                 style={{
                   fontFamily: '"Fira code", "Fira Mono", monospace',
                   fontSize: 16,
-                  border: "1px solid #ddd",
-                  borderRadius: "5px",
+                  lineHeight: 1.65,
                   height: "100%",
-                  width: "100%"
+                  width: "100%",
+                  color: "#edf3ff",
+                  background: "transparent",
+                  outline: "none"
                 }}
               />
             </div>
@@ -71,14 +83,28 @@ function App() {
               {isLoading ? 'Reviewing...' : 'Review'}
             </button>
           </div>
-          <div className="right">
+          <div className="right panel">
+            <div className="panel-bar">
+              <span>Review</span>
+              <span>{isLoading ? 'Analyzing' : 'Output'}</span>
+            </div>
             {isLoading ? (
               <div className="loading-state" role="status" aria-live="polite">
-                <span className="loader" aria-hidden="true"></span>
-                <span>Reviewing your code...</span>
+                <span className="loader" aria-hidden="true">
+                  <span></span>
+                </span>
+                <strong>Reviewing your code</strong>
+                <small>Checking structure, bugs, performance, and clarity.</small>
+              </div>
+            ) : !review ? (
+              <div className="empty-state">
+                <strong>No review yet</strong>
+                <span>Run a review to see feedback here.</span>
               </div>
             ) : (
-              <Markdown rehypePlugins={[rehypeHighlight]}>{review}</Markdown>
+              <div className="review-content">
+                <Markdown rehypePlugins={[rehypeHighlight]}>{review}</Markdown>
+              </div>
             )}
           </div>
         </section>
