@@ -4,18 +4,25 @@ const cors = require('cors')
 
 const app = express()
 
+function normalizeOrigin(origin) {
+  if (!origin) return ''
+
+  return origin.trim().replace(/\/$/, '')
+}
+
 const defaultOrigins = ['http://localhost:5173', 'http://127.0.0.1:5173']
 const allowedOrigins = (process.env.FRONTEND_URL || '')
   .split(',')
-  .map(origin => origin.trim())
+  .map(normalizeOrigin)
   .filter(Boolean)
 
 // Configure CORS for production
 const corsOptions = {
   origin: (origin, callback) => {
     const origins = allowedOrigins.length > 0 ? allowedOrigins : defaultOrigins
+    const requestOrigin = normalizeOrigin(origin)
 
-    if (!origin || origins.includes(origin)) {
+    if (!requestOrigin || origins.includes(requestOrigin)) {
       return callback(null, true)
     }
 
